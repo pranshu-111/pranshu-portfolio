@@ -175,17 +175,81 @@
        3. FROSTED MIDNIGHT GLASSMORPHISM & HOVER ELEVATION
        ========================================================================= */
     .glass-card {
-      background: linear-gradient(150deg, rgba(10, 20, 44, 0.72) 0%, rgba(5, 10, 24, 0.84) 100%);
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(150deg, rgba(10, 20, 44, 0.76) 0%, rgba(5, 10, 24, 0.88) 100%);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
-      border: 1px solid rgba(232, 196, 104, 0.16);
+      border: 1px solid rgba(232, 196, 104, 0.18);
       transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.4s ease, box-shadow 0.4s ease;
     }
 
+    .glass-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      border-radius: inherit;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      background: radial-gradient(
+        420px circle at var(--mx, 50%) var(--my, 50%),
+        rgba(232, 196, 104, 0.11),
+        rgba(125, 211, 252, 0.04) 40%,
+        transparent 70%
+      );
+    }
+
+    .glass-card:hover::before {
+      opacity: 1;
+    }
+
     .glass-card:hover {
-      border-color: rgba(232, 196, 104, 0.46);
-      box-shadow: 0 22px 48px -14px rgba(2, 6, 18, 0.88), 0 0 26px rgba(232, 196, 104, 0.14);
-      transform: translateY(-3px);
+      border-color: rgba(232, 196, 104, 0.52);
+      box-shadow: 0 24px 52px -14px rgba(2, 6, 18, 0.9), 0 0 32px rgba(232, 196, 104, 0.16);
+      transform: translateY(-4px);
+    }
+
+    .cta-gold {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(120deg, #dfb450 0%, #f6df9b 50%, #e4bd60 100%);
+      background-size: 200% auto;
+      transition: background-position 0.45s ease, box-shadow 0.35s ease, transform 0.25s ease;
+    }
+
+    .cta-gold:hover {
+      background-position: right center;
+      box-shadow: 0 0 32px rgba(232, 196, 104, 0.42);
+      transform: translateY(-1px);
+    }
+
+    .initiative-spotlight {
+      background:
+        radial-gradient(ellipse at 12% 20%, rgba(232, 196, 104, 0.14), transparent 55%),
+        radial-gradient(ellipse at 88% 85%, rgba(125, 211, 252, 0.10), transparent 52%),
+        linear-gradient(145deg, rgba(12, 24, 52, 0.84) 0%, rgba(5, 10, 24, 0.92) 100%);
+      border: 1px solid rgba(232, 196, 104, 0.36);
+    }
+
+    .initiative-spotlight:hover {
+      border-color: rgba(246, 223, 155, 0.72);
+      box-shadow: 0 26px 56px -14px rgba(2, 6, 18, 0.92), 0 0 38px rgba(232, 196, 104, 0.22);
+    }
+
+    .nav-active {
+      color: #f6df9b !important;
+      background-color: rgba(232, 196, 104, 0.12);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .rangoli-spin, .spire-beacon, .shimmer-gold-text, .preloader-ring-path {
+        animation: none !important;
+      }
+      .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+      }
     }
 
     /* =========================================================================
@@ -360,6 +424,11 @@
   <!-- ==================== 3. MAIN PORTFOLIO CONTENT ==================== -->
   <div class="relative z-10 min-h-screen flex flex-col">
 
+    <!-- SUBTLE CHAMPAGNE SCROLL PROGRESS BAR -->
+    <div class="fixed top-0 left-0 right-0 h-[2px] z-50 pointer-events-none bg-transparent">
+      <div id="scroll-progress" class="h-full w-0 bg-gradient-to-r from-blueprintCyan via-champagne to-goldSoft shadow-gold-halo transition-[width] duration-75"></div>
+    </div>
+
     <!-- STICKY MINIMAL GLASS NAVBAR -->
     <header class="sticky top-0 z-40 border-b border-champagne/15 bg-midnight/65 backdrop-blur-xl">
       <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
@@ -376,12 +445,13 @@
           </a>
 
           <!-- Right: Clean Navigation Links -->
-          <nav class="hidden md:flex items-center gap-1 lg:gap-2" aria-label="Primary Navigation">
-            <a href="#about" class="px-3.5 py-2 rounded-lg text-[13px] font-normal tracking-wide text-ivory/80 hover:text-goldSoft hover:bg-champagne/10 transition-colors">About</a>
-            <a href="#blueprint" class="px-3.5 py-2 rounded-lg text-[13px] font-normal tracking-wide text-ivory/80 hover:text-goldSoft hover:bg-champagne/10 transition-colors">Blueprint</a>
-            <a href="#experience" class="px-3.5 py-2 rounded-lg text-[13px] font-normal tracking-wide text-ivory/80 hover:text-goldSoft hover:bg-champagne/10 transition-colors">Experience</a>
-            <a href="#skills" class="px-3.5 py-2 rounded-lg text-[13px] font-normal tracking-wide text-ivory/80 hover:text-goldSoft hover:bg-champagne/10 transition-colors">Skills</a>
-            <a href="#beyond" class="px-3.5 py-2 rounded-lg text-[13px] font-normal tracking-wide text-ivory/80 hover:text-goldSoft hover:bg-champagne/10 transition-colors">Beyond Academics</a>
+          <nav class="hidden md:flex items-center gap-0.5 lg:gap-1.5" aria-label="Primary Navigation">
+            <a href="#about" data-nav-link="about" class="px-3 py-2 rounded-lg text-[13px] font-normal tracking-wide text-ivory/80 hover:text-goldSoft hover:bg-champagne/10 transition-colors">About</a>
+            <a href="#blueprint" data-nav-link="blueprint" class="px-3 py-2 rounded-lg text-[13px] font-normal tracking-wide text-ivory/80 hover:text-goldSoft hover:bg-champagne/10 transition-colors">Blueprint</a>
+            <a href="#experience" data-nav-link="experience" class="px-3 py-2 rounded-lg text-[13px] font-normal tracking-wide text-ivory/80 hover:text-goldSoft hover:bg-champagne/10 transition-colors">Experience</a>
+            <a href="#projects" data-nav-link="projects" class="px-3 py-2 rounded-lg text-[13px] font-normal tracking-wide text-ivory/80 hover:text-goldSoft hover:bg-champagne/10 transition-colors">Projects</a>
+            <a href="#skills" data-nav-link="skills" class="px-3 py-2 rounded-lg text-[13px] font-normal tracking-wide text-ivory/80 hover:text-goldSoft hover:bg-champagne/10 transition-colors">Skills</a>
+            <a href="#beyond" data-nav-link="beyond" class="px-3 py-2 rounded-lg text-[13px] font-normal tracking-wide text-ivory/80 hover:text-goldSoft hover:bg-champagne/10 transition-colors">Beyond</a>
             <a href="#contact" class="ml-2 px-5 py-2 rounded-full text-[13px] font-medium border border-champagne/55 bg-champagne/10 text-goldSoft hover:bg-champagne hover:text-midnight transition-all">Contact</a>
           </nav>
 
@@ -402,6 +472,7 @@
         <a href="#about" class="mobile-nav-link block px-4 py-3 rounded-xl text-sm text-ivory/90 hover:bg-champagne/10 hover:text-goldSoft">About</a>
         <a href="#blueprint" class="mobile-nav-link block px-4 py-3 rounded-xl text-sm text-ivory/90 hover:bg-champagne/10 hover:text-goldSoft">Blueprint</a>
         <a href="#experience" class="mobile-nav-link block px-4 py-3 rounded-xl text-sm text-ivory/90 hover:bg-champagne/10 hover:text-goldSoft">Experience</a>
+        <a href="#projects" class="mobile-nav-link block px-4 py-3 rounded-xl text-sm text-ivory/90 hover:bg-champagne/10 hover:text-goldSoft">Projects &amp; ASCE</a>
         <a href="#skills" class="mobile-nav-link block px-4 py-3 rounded-xl text-sm text-ivory/90 hover:bg-champagne/10 hover:text-goldSoft">Skills</a>
         <a href="#beyond" class="mobile-nav-link block px-4 py-3 rounded-xl text-sm text-ivory/90 hover:bg-champagne/10 hover:text-goldSoft">Beyond Academics</a>
         <a href="#contact" class="mobile-nav-link block px-4 py-3 rounded-xl text-sm font-medium border border-champagne/50 bg-champagne/15 text-goldSoft text-center mt-2">Contact</a>
@@ -441,18 +512,41 @@
 
             <!-- Left-Aligned Action Buttons -->
             <div class="reveal flex flex-wrap items-center gap-4">
-              <a href="#blueprint" class="inline-flex items-center gap-3 px-7 py-3.5 rounded-full bg-champagne text-midnight font-medium text-sm tracking-wide hover:bg-goldSoft hover:shadow-gold-halo transition-all">
+              <a href="#blueprint" class="cta-gold inline-flex items-center gap-3 px-7 py-3.5 rounded-full text-midnight font-medium text-sm tracking-wide">
                 <span>Explore 4-Year Blueprint</span>
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
                 </svg>
               </a>
-              <a id="hero-mailto-btn" href="mailto:pranshupatel458@gmail.com" class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full border border-champagne/50 bg-midnight/45 backdrop-blur-md text-ivory font-normal text-sm tracking-wide hover:border-goldSoft hover:bg-champagne/15 hover:text-goldSoft transition-all">
-                <span>Get in Touch</span>
-                <svg class="w-4 h-4 text-champagne" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <a href="#projects" class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full border border-blueprintCyan/45 bg-midnight/50 backdrop-blur-md text-blueprintCyan font-normal text-sm tracking-wide hover:border-blueprintCyan hover:bg-blueprintCyan/10 transition-all">
+                <span>Projects &amp; ASCE</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M7 7h10v10" />
                 </svg>
               </a>
+              <a id="hero-mailto-btn" href="mailto:pranshupatel458@gmail.com" class="inline-flex items-center gap-2 px-5 py-3.5 rounded-full border border-champagne/35 bg-midnight/40 backdrop-blur-md text-ivory/90 font-normal text-sm tracking-wide hover:border-goldSoft hover:text-goldSoft transition-all">
+                <span>Contact</span>
+              </a>
+            </div>
+
+            <!-- Crisp Quick-Scan Highlights Strip -->
+            <div class="reveal mt-10 pt-6 border-t border-champagne/20 grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-[580px]">
+              <div>
+                <p class="font-display text-2xl sm:text-3xl font-medium text-goldSoft leading-none">B.E.</p>
+                <p class="font-mono text-[10px] uppercase tracking-[0.16em] text-ivory/70 mt-1.5">Civil &bull; GTU</p>
+              </div>
+              <div>
+                <p class="font-display text-2xl sm:text-3xl font-medium text-ivory leading-none">3 Yrs</p>
+                <p class="font-mono text-[10px] uppercase tracking-[0.16em] text-ivory/70 mt-1.5">Tutoring</p>
+              </div>
+              <div>
+                <p class="font-display text-2xl sm:text-3xl font-medium text-ivory leading-none">#4</p>
+                <p class="font-mono text-[10px] uppercase tracking-[0.16em] text-ivory/70 mt-1.5">District Badminton</p>
+              </div>
+              <div>
+                <p class="font-display text-2xl sm:text-3xl font-medium text-blueprintCyan leading-none">ASCE</p>
+                <p class="font-mono text-[10px] uppercase tracking-[0.16em] text-ivory/70 mt-1.5">Chapter Goal</p>
+              </div>
             </div>
           </div>
         </div>
@@ -1105,11 +1199,158 @@
         </div>
       </section>
 
+      <!-- ==================== 7.5 FEATURED PROJECTS & INITIATIVES SECTION ==================== -->
+      <section id="projects" class="py-20 sm:py-28 px-5 sm:px-8 lg:px-12 scroll-mt-20">
+        <div class="max-w-7xl mx-auto">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12 reveal">
+            <div>
+              <span class="font-mono text-[11px] uppercase tracking-[0.3em] text-champagne">04 &bull; Engineering Builds &amp; Campus Initiatives</span>
+              <h2 class="font-display text-4xl sm:text-5xl font-medium text-ivory mt-2">
+                Featured Projects &amp; <span class="italic text-goldSoft">Next Builds</span>
+              </h2>
+            </div>
+            <a href="https://github.com/pranshu-111" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 font-mono text-xs text-blueprintCyan hover:text-goldSoft transition-colors">
+              <span>github.com/pranshu-111</span>
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M7 7h10v10" />
+              </svg>
+            </a>
+          </div>
+
+          <!-- Flagship Upcoming Leadership Initiative: Founding ASCE Chapter at GEC Modasa -->
+          <article class="reveal glass-card initiative-spotlight rounded-3xl p-7 sm:p-10 mb-7">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-7">
+              <div class="max-w-3xl">
+                <div class="flex flex-wrap items-center gap-2.5 mb-4">
+                  <span class="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.2em] px-3 py-1 rounded-full bg-champagne/20 border border-champagne/50 text-goldSoft">
+                    <span class="w-1.5 h-1.5 rounded-full bg-champagne animate-pulse"></span>
+                    Upcoming Initiative &bull; Post End-Sem
+                  </span>
+                  <span class="font-mono text-[10px] uppercase tracking-[0.2em] px-3 py-1 rounded-full bg-blueprintCyan/10 border border-blueprintCyan/30 text-blueprintCyan">
+                    Campus Leadership
+                  </span>
+                </div>
+
+                <h3 class="font-display text-3xl sm:text-4xl font-medium text-ivory leading-tight mb-3">
+                  Founding an <span class="italic text-goldSoft">ASCE Student Chapter</span> at GEC Modasa
+                </h3>
+                <p class="text-sm sm:text-[15px] font-light text-ivory/85 leading-[1.85]">
+                  Government Engineering College, Modasa does not currently have an American Society of Civil Engineers (ASCE) Student Chapter. Immediately after my Semester 1 end-sem exams, my goal is to organize interested civil engineering students, approach faculty advisors, and start the official petition process to bring technical workshops, design competitions, and global civil engineering mentorship to our campus.
+                </p>
+              </div>
+
+              <div class="shrink-0 flex flex-col gap-3 lg:items-end">
+                <div class="p-4 rounded-2xl bg-midnight/60 border border-champagne/25 min-w-[210px]">
+                  <p class="font-mono text-[10px] uppercase tracking-[0.2em] text-champagne/80 mb-2">First Milestones</p>
+                  <ul class="space-y-1.5 text-xs text-ivory/85 font-light">
+                    <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-champagne"></span>Core student interest team</li>
+                    <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-champagne"></span>Faculty Advisor endorsement</li>
+                    <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-blueprintCyan"></span>ASCE India Region outreach</li>
+                  </ul>
+                </div>
+                <a href="#contact" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full border border-champagne/50 bg-champagne/10 text-goldSoft font-mono text-[11px] uppercase tracking-[0.14em] hover:bg-champagne hover:text-midnight transition-all">
+                  <span>Want to help start it? Connect</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Two Public GitHub Engineering Projects -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+
+            <!-- Project 1: civil-beam-calculater -->
+            <article class="reveal glass-card rounded-3xl p-7 sm:p-9 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-3 mb-5">
+                  <span class="font-mono text-[10px] uppercase tracking-[0.2em] px-3 py-1 rounded-full bg-blueprintCyan/10 border border-blueprintCyan/30 text-blueprintCyan">
+                    C &bull; Structural CLI
+                  </span>
+                  <span class="font-mono text-[10px] uppercase tracking-[0.18em] px-3 py-1 rounded-full bg-emerald-400/10 border border-emerald-400/30 text-emerald-300">
+                    v2 Planned (MOS)
+                  </span>
+                </div>
+
+                <h3 class="font-display text-3xl font-medium text-ivory mb-3">
+                  Simply Supported Beam Stress Calculator
+                </h3>
+                <p class="text-sm sm:text-[15px] font-light text-ivory/80 leading-[1.8] mb-5">
+                  Lightweight command-line tool in C that validates user inputs and computes maximum bending moment, section modulus, and maximum bending stress for a simply supported rectangular beam under a central point load.
+                </p>
+
+                <!-- Clean Formula Ribbon -->
+                <div class="grid grid-cols-3 gap-2.5 p-3.5 rounded-2xl bg-midnight/65 border border-champagne/20 font-mono text-center mb-6">
+                  <div>
+                    <p class="text-[9px] uppercase tracking-wider text-champagne/75">Moment</p>
+                    <p class="text-xs sm:text-sm text-goldSoft mt-0.5">P·L / 4</p>
+                  </div>
+                  <div class="border-x border-champagne/15">
+                    <p class="text-[9px] uppercase tracking-wider text-champagne/75">Modulus</p>
+                    <p class="text-xs sm:text-sm text-ivory mt-0.5">b·d² / 6</p>
+                  </div>
+                  <div>
+                    <p class="text-[9px] uppercase tracking-wider text-champagne/75">Stress</p>
+                    <p class="text-xs sm:text-sm text-blueprintCyan mt-0.5">M / Z</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="pt-5 border-t border-champagne/15 flex items-center justify-between gap-3">
+                <span class="font-mono text-[11px] text-ivory/65">Next: UDL + Python SFD/BMD plots</span>
+                <a href="https://github.com/pranshu-111/civil-beam-calculater" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 font-mono text-xs text-goldSoft hover:text-ivory transition-colors shrink-0">
+                  <span>View Repo</span>
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M7 7h10v10" />
+                  </svg>
+                </a>
+              </div>
+            </article>
+
+            <!-- Project 2: pranshu-portfolio -->
+            <article class="reveal glass-card rounded-3xl p-7 sm:p-9 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-3 mb-5">
+                  <span class="font-mono text-[10px] uppercase tracking-[0.2em] px-3 py-1 rounded-full bg-champagne/15 border border-champagne/35 text-goldSoft">
+                    HTML &bull; SVG &bull; JS
+                  </span>
+                  <span class="font-mono text-[10px] uppercase tracking-[0.18em] px-3 py-1 rounded-full bg-champagne/10 border border-champagne/25 text-ivory/80">
+                    Live Site
+                  </span>
+                </div>
+
+                <h3 class="font-display text-3xl font-medium text-ivory mb-3">
+                  Interactive 4-Year Blueprint Portfolio
+                </h3>
+                <p class="text-sm sm:text-[15px] font-light text-ivory/80 leading-[1.8] mb-5">
+                  This single-file editorial portfolio pairing Vincent van Gogh&rsquo;s <em>The Starry Night</em> with a custom, interactive 8-semester Petronas Twin Towers SVG elevation built to grow floor-by-floor through graduation in 2030.
+                </p>
+
+                <div class="flex flex-wrap gap-2 mb-6">
+                  <span class="font-mono text-[11px] px-3 py-1 rounded-full bg-midnight/65 border border-champagne/20 text-ivory/80">Tailwind CSS</span>
+                  <span class="font-mono text-[11px] px-3 py-1 rounded-full bg-midnight/65 border border-champagne/20 text-ivory/80">Interactive SVG</span>
+                  <span class="font-mono text-[11px] px-3 py-1 rounded-full bg-midnight/65 border border-champagne/20 text-ivory/80">Canvas Particles</span>
+                </div>
+              </div>
+
+              <div class="pt-5 border-t border-champagne/15 flex items-center justify-between gap-3">
+                <span class="font-mono text-[11px] text-ivory/65">Updated every semester</span>
+                <a href="https://github.com/pranshu-111/pranshu-portfolio" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 font-mono text-xs text-goldSoft hover:text-ivory transition-colors shrink-0">
+                  <span>View Source</span>
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M7 7h10v10" />
+                  </svg>
+                </a>
+              </div>
+            </article>
+
+          </div>
+        </div>
+      </section>
+
       <!-- ==================== 8. SKILLS SECTION ==================== -->
       <section id="skills" class="py-20 sm:py-28 px-5 sm:px-8 lg:px-12 scroll-mt-20">
         <div class="max-w-7xl mx-auto">
           <div class="mb-12 reveal">
-            <span class="font-mono text-[11px] uppercase tracking-[0.3em] text-champagne">04 &bull; Capabilities &amp; Craft</span>
+            <span class="font-mono text-[11px] uppercase tracking-[0.3em] text-champagne">05 &bull; Capabilities &amp; Craft</span>
             <h2 class="font-display text-4xl sm:text-5xl font-medium text-ivory mt-2">
               Skills &amp; <span class="italic text-goldSoft">Strengths</span>
             </h2>
@@ -1208,7 +1449,7 @@
       <section id="beyond" class="py-20 sm:py-28 px-5 sm:px-8 lg:px-12 scroll-mt-20">
         <div class="max-w-7xl mx-auto">
           <div class="mb-12 reveal">
-            <span class="font-mono text-[11px] uppercase tracking-[0.3em] text-champagne">05 &bull; Extracurriculars &amp; Creative Pursuits</span>
+            <span class="font-mono text-[11px] uppercase tracking-[0.3em] text-champagne">06 &bull; Extracurriculars &amp; Creative Pursuits</span>
             <h2 class="font-display text-4xl sm:text-5xl font-medium text-ivory mt-2">
               Beyond <span class="italic text-goldSoft">Academics</span>
             </h2>
@@ -1316,7 +1557,7 @@
             <!-- Contact Header + Direct Email Actions -->
             <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-10 border-b border-champagne/15">
               <div class="max-w-xl">
-                <span class="font-mono text-[11px] uppercase tracking-[0.3em] text-champagne">06 &bull; Correspondence</span>
+                <span class="font-mono text-[11px] uppercase tracking-[0.3em] text-champagne">07 &bull; Correspondence</span>
                 <h2 class="font-display text-4xl sm:text-5xl font-medium text-ivory mt-2 mb-4">
                   Let's <span class="italic text-goldSoft">Connect</span>
                 </h2>
@@ -1441,7 +1682,7 @@
       currentSemester: 1,
       email: "pranshupatel458@gmail.com",
       profileImageUrl: "",
-      githubUrl: "https://github.com",
+      githubUrl: "https://github.com/pranshu-111",
       whatsappHandle: "_pranshu_27",
       whatsappUrl: "",
       milestones: [
@@ -1453,10 +1694,10 @@
           phase: "Foundation, Podium & Lower Lobby Tiers",
           subtitle: "Civil Engineering Fundamentals, C Programming & Literature Review Initiation",
           description:
-            "Establishing the deep structural raft foundation, grand podium concourse, and lower lobby bases—building first-semester civil fundamentals at GEC Modasa, C programming logic, and initiating my literature review on sustainable materials.",
+            "Establishing the deep structural raft foundation, grand podium concourse, and lower lobby bases—building first-semester civil fundamentals at GEC Modasa, shipping my first C beam calculator, and initiating my literature review on sustainable materials.",
           items: [
             "Deep structural pilings, connecting podium & lower lobby tiers built",
-            "Civil engineering foundations, C programming & MS Excel toolkit",
+            "Built civil-beam-calculater in C & launched this GitHub portfolio",
             "Literature review topic defined: Sustainable Materials & Building"
           ]
         },
@@ -1466,13 +1707,14 @@
           elevationRange: "62m – 110m",
           builtHeight: "+110.0m",
           phase: "Lower Core Shafts",
-          subtitle: "Sustainable Materials & Building Literature Review Continuation",
+          subtitle: "Mechanics of Solids, Math-2, EGD, Fundamental of AI & ASCE Chapter Kickoff",
           description:
-            "Raising the symmetrical fluted lower core shafts of both towers—completing the Semester 1–2 literature review synthesis on sustainable building materials alongside foundational engineering graphics.",
+            "Raising the symmetrical lower core shafts alongside GTU Semester 2 core subjects—pairing Mechanics of Solids with Beam Calculator v2 (SFD/BMD plots), exploring Python/AI fundamentals, and launching the initiative to establish an ASCE Student Chapter at GEC Modasa.",
           items: [
-            "Sustainable Materials & Building literature review completed",
-            "Engineering graphics, orthographic projection & technical drafting",
-            "Expanded Technopreneur Club documentation & social media analytics"
+            "Mechanics of Solids (BE01R00091) & Mathematics-2 (BE02R00011)",
+            "Engineering Graphics & Design (BE01R00061), ETC & Workshop",
+            "Fundamental of AI (BE02R00041) + Beam Calculator v2 (UDL & SFD/BMD)",
+            "Initiate ASCE Student Chapter founding effort at GEC Modasa"
           ]
         },
         {
@@ -1633,8 +1875,9 @@
           preloader.classList.add("is-dismissed");
         };
 
-        // Hold for ~1.35s so the golden PP pop-up and ring draw shine cleanly, then lift away
-        setTimeout(dismiss, 1380);
+        // Hold briefly so the golden PP pop-up shines, then lift away snappily
+        const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        setTimeout(dismiss, reduced ? 120 : 900);
 
         // Allow optional instant tap/click to enter early
         preloader.addEventListener("click", dismiss, { once: true });
@@ -2077,6 +2320,43 @@
         } else {
           revealEls.forEach((el) => el.classList.add("revealed"));
         }
+
+        // Scroll progress hairline bar + active nav link scroll-spy
+        const progressBar = document.getElementById("scroll-progress");
+        const navLinks = Array.from(document.querySelectorAll("[data-nav-link]"));
+        const trackedSections = navLinks
+          .map((link) => ({ id: link.dataset.navLink, el: document.getElementById(link.dataset.navLink), link }))
+          .filter((item) => item.el);
+
+        function onScroll() {
+          const doc = document.documentElement;
+          const maxScroll = Math.max(1, doc.scrollHeight - doc.clientHeight);
+          if (progressBar) {
+            progressBar.style.width = `${Math.min(100, (window.scrollY / maxScroll) * 100).toFixed(2)}%`;
+          }
+
+          let activeId = "";
+          const offset = window.scrollY + 180;
+          trackedSections.forEach((s) => {
+            if (s.el.offsetTop <= offset) activeId = s.id;
+          });
+          trackedSections.forEach((s) => {
+            s.link.classList.toggle("nav-active", s.id === activeId);
+          });
+        }
+        window.addEventListener("scroll", onScroll, { passive: true });
+        onScroll();
+
+        // Subtle cursor-tracking spotlight glow on glass cards
+        document.querySelectorAll(".glass-card").forEach((card) => {
+          card.addEventListener("pointermove", (e) => {
+            const rect = card.getBoundingClientRect();
+            const x = ((e.clientX - rect.left) / rect.width) * 100;
+            const y = ((e.clientY - rect.top) / rect.height) * 100;
+            card.style.setProperty("--mx", `${x.toFixed(1)}%`);
+            card.style.setProperty("--my", `${y.toFixed(1)}%`);
+          });
+        });
       } catch (err) {
         console.error("Interaction error:", err);
       }
