@@ -291,6 +291,27 @@
     .tower-stage .stage-wireframe {
       opacity: 0.72;
       transition: opacity 0.55s ease;
+      animation: wireframeDash 16s linear infinite;
+    }
+
+    @keyframes wireframeDash {
+      from { stroke-dashoffset: 0; }
+      to { stroke-dashoffset: -140; }
+    }
+
+    .tilt-card {
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+
+    .compass-ring {
+      animation: slowRotate 96s linear infinite;
+      transform-origin: center;
+    }
+
+    .compass-ring-rev {
+      animation: slowRotate 130s linear infinite reverse;
+      transform-origin: center;
     }
 
     .tower-stage.is-built .stage-wireframe {
@@ -482,7 +503,22 @@
     <main id="top" class="flex-1">
 
       <!-- ==================== 4. LEFT-ALIGNED EDITORIAL HERO SECTION ==================== -->
-      <section class="relative min-h-[calc(100vh-5rem)] flex items-center py-16 sm:py-24 px-5 sm:px-8 lg:px-12">
+      <section class="relative min-h-[calc(100vh-5rem)] flex items-center py-16 sm:py-24 px-5 sm:px-8 lg:px-12 overflow-hidden">
+        <!-- Subtle Rotating Architectural Compass Arc (Right Atmospheric Accent) -->
+        <svg class="hidden lg:block pointer-events-none select-none absolute -right-28 top-1/2 -translate-y-1/2 w-[560px] h-[560px] opacity-30" viewBox="0 0 400 400" fill="none" aria-hidden="true">
+          <g class="compass-ring">
+            <circle cx="200" cy="200" r="186" stroke="rgba(232,196,104,0.22)" stroke-width="0.8" stroke-dasharray="2 8" />
+            <circle cx="200" cy="200" r="160" stroke="rgba(125,211,252,0.18)" stroke-width="0.7" stroke-dasharray="14 22" />
+            <line x1="200" y1="6" x2="200" y2="28" stroke="#e8c468" stroke-width="1" />
+            <line x1="200" y1="372" x2="200" y2="394" stroke="#e8c468" stroke-width="1" />
+            <line x1="6" y1="200" x2="28" y2="200" stroke="#7dd3fc" stroke-width="1" />
+            <line x1="372" y1="200" x2="394" y2="200" stroke="#7dd3fc" stroke-width="1" />
+          </g>
+          <g class="compass-ring-rev">
+            <circle cx="200" cy="200" r="126" stroke="rgba(232,196,104,0.16)" stroke-width="0.7" stroke-dasharray="4 10" />
+            <circle cx="200" cy="200" r="126" stroke="rgba(246,223,155,0.45)" stroke-width="1.2" stroke-dasharray="36 756" />
+          </g>
+        </svg>
         <div class="w-full max-w-7xl mx-auto">
           <!-- Asymmetric Editorial Composition: Pushed Cleanly to the LEFT (~620px max-width),
                keeping the center & right open to let Van Gogh's Starry Night breathe -->
@@ -497,7 +533,7 @@
 
             <!-- Display Name in Luxurious Editorial Cormorant Garamond -->
             <h1 class="reveal font-display font-medium text-6xl sm:text-7xl lg:text-[84px] leading-[0.98] tracking-[-0.015em] text-ivory mb-5">
-              Patel <span class="italic font-normal text-goldSoft">Pranshu</span>
+              Patel <span class="italic font-normal shimmer-gold-text">Pranshu</span>
             </h1>
 
             <!-- Main Headline (Clean, focused—no mention of Rangoli artist here) -->
@@ -536,11 +572,11 @@
                 <p class="font-mono text-[10px] uppercase tracking-[0.16em] text-ivory/70 mt-1.5">Civil &bull; GTU</p>
               </div>
               <div>
-                <p class="font-display text-2xl sm:text-3xl font-medium text-ivory leading-none">3 Yrs</p>
+                <p class="font-display text-2xl sm:text-3xl font-medium text-ivory leading-none"><span data-count-target="3" data-count-suffix=" Yrs">3 Yrs</span></p>
                 <p class="font-mono text-[10px] uppercase tracking-[0.16em] text-ivory/70 mt-1.5">Tutoring</p>
               </div>
               <div>
-                <p class="font-display text-2xl sm:text-3xl font-medium text-ivory leading-none">#4</p>
+                <p class="font-display text-2xl sm:text-3xl font-medium text-ivory leading-none">#<span data-count-target="4">4</span></p>
                 <p class="font-mono text-[10px] uppercase tracking-[0.16em] text-ivory/70 mt-1.5">District Badminton</p>
               </div>
               <div>
@@ -1255,47 +1291,89 @@
             </div>
           </article>
 
-          <!-- Two Public GitHub Engineering Projects -->
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+          <!-- Three Public GitHub Engineering Projects -->
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-7">
 
-            <!-- Project 1: civil-beam-calculater -->
-            <article class="reveal glass-card rounded-3xl p-7 sm:p-9 flex flex-col justify-between">
+            <!-- Project 0 (Flagship 3D): Global LEED Buildings Atlas -->
+            <article class="reveal glass-card tilt-card rounded-3xl p-7 flex flex-col justify-between">
               <div>
-                <div class="flex items-center justify-between gap-3 mb-5">
-                  <span class="font-mono text-[10px] uppercase tracking-[0.2em] px-3 py-1 rounded-full bg-blueprintCyan/10 border border-blueprintCyan/30 text-blueprintCyan">
-                    C &bull; Structural CLI
+                <div class="flex items-center justify-between gap-2 mb-5">
+                  <span class="font-mono text-[10px] uppercase tracking-[0.18em] px-3 py-1 rounded-full bg-emerald-400/12 border border-emerald-400/35 text-emerald-300">
+                    3D &bull; Three.js
                   </span>
-                  <span class="font-mono text-[10px] uppercase tracking-[0.18em] px-3 py-1 rounded-full bg-emerald-400/10 border border-emerald-400/30 text-emerald-300">
-                    v2 Planned (MOS)
+                  <span class="font-mono text-[10px] uppercase tracking-[0.16em] px-3 py-1 rounded-full bg-champagne/15 border border-champagne/35 text-goldSoft">
+                    Green Building
                   </span>
                 </div>
 
-                <h3 class="font-display text-3xl font-medium text-ivory mb-3">
-                  Simply Supported Beam Stress Calculator
+                <h3 class="font-display text-3xl font-medium text-ivory mb-3 leading-snug">
+                  Global LEED Buildings Atlas
                 </h3>
-                <p class="text-sm sm:text-[15px] font-light text-ivory/80 leading-[1.8] mb-5">
-                  Lightweight command-line tool in C that validates user inputs and computes maximum bending moment, section modulus, and maximum bending stress for a simply supported rectangular beam under a central point load.
+                <p class="text-sm font-light text-ivory/80 leading-[1.8] mb-5">
+                  Interactive 3D globe-to-Mercator visualization mapping LEED-certified green building space across 31 global markets (USGBC 2025), complete with custom GLSL shaders, 20-second auto-director, tier filters, and CSV upload.
+                </p>
+
+                <div class="flex flex-wrap gap-2 mb-6">
+                  <span class="font-mono text-[10px] px-2.5 py-1 rounded-full bg-midnight/65 border border-champagne/20 text-ivory/80">React 19</span>
+                  <span class="font-mono text-[10px] px-2.5 py-1 rounded-full bg-midnight/65 border border-champagne/20 text-ivory/80">TypeScript</span>
+                  <span class="font-mono text-[10px] px-2.5 py-1 rounded-full bg-midnight/65 border border-champagne/20 text-ivory/80">GLSL Shaders</span>
+                </div>
+              </div>
+
+              <div class="pt-5 border-t border-champagne/15 flex items-center justify-between gap-3">
+                <a href="https://global-leed-buildings-atlas.vercel.app" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 font-mono text-xs text-emerald-300 hover:text-ivory transition-colors shrink-0">
+                  <span>Live 3D Demo</span>
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M7 7h10v10" />
+                  </svg>
+                </a>
+                <a href="https://github.com/pranshu-111/global-leed-buildings-atlas" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 font-mono text-xs text-goldSoft hover:text-ivory transition-colors shrink-0">
+                  <span>Repo</span>
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M7 7h10v10" />
+                  </svg>
+                </a>
+              </div>
+            </article>
+
+            <!-- Project 1: civil-beam-calculater -->
+            <article class="reveal glass-card tilt-card rounded-3xl p-7 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-5">
+                  <span class="font-mono text-[10px] uppercase tracking-[0.18em] px-3 py-1 rounded-full bg-blueprintCyan/10 border border-blueprintCyan/30 text-blueprintCyan">
+                    C + Python
+                  </span>
+                  <span class="font-mono text-[10px] uppercase tracking-[0.16em] px-3 py-1 rounded-full bg-champagne/15 border border-champagne/35 text-goldSoft">
+                    v2 Live (MOS)
+                  </span>
+                </div>
+
+                <h3 class="font-display text-3xl font-medium text-ivory mb-3 leading-snug">
+                  Beam Stress &amp; SFD/BMD Suite
+                </h3>
+                <p class="text-sm font-light text-ivory/80 leading-[1.8] mb-5">
+                  Structural analysis toolkit supporting central &amp; eccentric point loads and UDL — computes reactions, shear force, bending moment, section modulus, and bending stress in C, plus Python SFD &amp; BMD plots.
                 </p>
 
                 <!-- Clean Formula Ribbon -->
-                <div class="grid grid-cols-3 gap-2.5 p-3.5 rounded-2xl bg-midnight/65 border border-champagne/20 font-mono text-center mb-6">
+                <div class="grid grid-cols-3 gap-2 p-3 rounded-2xl bg-midnight/65 border border-champagne/20 font-mono text-center mb-6">
                   <div>
                     <p class="text-[9px] uppercase tracking-wider text-champagne/75">Moment</p>
-                    <p class="text-xs sm:text-sm text-goldSoft mt-0.5">P·L / 4</p>
+                    <p class="text-xs text-goldSoft mt-0.5">M(x)</p>
                   </div>
                   <div class="border-x border-champagne/15">
-                    <p class="text-[9px] uppercase tracking-wider text-champagne/75">Modulus</p>
-                    <p class="text-xs sm:text-sm text-ivory mt-0.5">b·d² / 6</p>
+                    <p class="text-[9px] uppercase tracking-wider text-champagne/75">Shear</p>
+                    <p class="text-xs text-ivory mt-0.5">V(x)</p>
                   </div>
                   <div>
                     <p class="text-[9px] uppercase tracking-wider text-champagne/75">Stress</p>
-                    <p class="text-xs sm:text-sm text-blueprintCyan mt-0.5">M / Z</p>
+                    <p class="text-xs text-blueprintCyan mt-0.5">M / Z</p>
                   </div>
                 </div>
               </div>
 
               <div class="pt-5 border-t border-champagne/15 flex items-center justify-between gap-3">
-                <span class="font-mono text-[11px] text-ivory/65">Next: UDL + Python SFD/BMD plots</span>
+                <span class="font-mono text-[11px] text-ivory/65">C CLI + matplotlib</span>
                 <a href="https://github.com/pranshu-111/civil-beam-calculater" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 font-mono text-xs text-goldSoft hover:text-ivory transition-colors shrink-0">
                   <span>View Repo</span>
                   <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -1306,28 +1384,28 @@
             </article>
 
             <!-- Project 2: pranshu-portfolio -->
-            <article class="reveal glass-card rounded-3xl p-7 sm:p-9 flex flex-col justify-between">
+            <article class="reveal glass-card tilt-card rounded-3xl p-7 flex flex-col justify-between">
               <div>
-                <div class="flex items-center justify-between gap-3 mb-5">
-                  <span class="font-mono text-[10px] uppercase tracking-[0.2em] px-3 py-1 rounded-full bg-champagne/15 border border-champagne/35 text-goldSoft">
+                <div class="flex items-center justify-between gap-2 mb-5">
+                  <span class="font-mono text-[10px] uppercase tracking-[0.18em] px-3 py-1 rounded-full bg-champagne/15 border border-champagne/35 text-goldSoft">
                     HTML &bull; SVG &bull; JS
                   </span>
-                  <span class="font-mono text-[10px] uppercase tracking-[0.18em] px-3 py-1 rounded-full bg-champagne/10 border border-champagne/25 text-ivory/80">
+                  <span class="font-mono text-[10px] uppercase tracking-[0.16em] px-3 py-1 rounded-full bg-champagne/10 border border-champagne/25 text-ivory/80">
                     Live Site
                   </span>
                 </div>
 
-                <h3 class="font-display text-3xl font-medium text-ivory mb-3">
+                <h3 class="font-display text-3xl font-medium text-ivory mb-3 leading-snug">
                   Interactive 4-Year Blueprint Portfolio
                 </h3>
-                <p class="text-sm sm:text-[15px] font-light text-ivory/80 leading-[1.8] mb-5">
-                  This single-file editorial portfolio pairing Vincent van Gogh&rsquo;s <em>The Starry Night</em> with a custom, interactive 8-semester Petronas Twin Towers SVG elevation built to grow floor-by-floor through graduation in 2030.
+                <p class="text-sm font-light text-ivory/80 leading-[1.8] mb-5">
+                  Single-file editorial portfolio pairing Vincent van Gogh&rsquo;s <em>The Starry Night</em> with a custom interactive 8-semester Petronas Twin Towers SVG elevation, constellation particles, and smooth motion graphics.
                 </p>
 
                 <div class="flex flex-wrap gap-2 mb-6">
-                  <span class="font-mono text-[11px] px-3 py-1 rounded-full bg-midnight/65 border border-champagne/20 text-ivory/80">Tailwind CSS</span>
-                  <span class="font-mono text-[11px] px-3 py-1 rounded-full bg-midnight/65 border border-champagne/20 text-ivory/80">Interactive SVG</span>
-                  <span class="font-mono text-[11px] px-3 py-1 rounded-full bg-midnight/65 border border-champagne/20 text-ivory/80">Canvas Particles</span>
+                  <span class="font-mono text-[10px] px-2.5 py-1 rounded-full bg-midnight/65 border border-champagne/20 text-ivory/80">Tailwind CSS</span>
+                  <span class="font-mono text-[10px] px-2.5 py-1 rounded-full bg-midnight/65 border border-champagne/20 text-ivory/80">Interactive SVG</span>
+                  <span class="font-mono text-[10px] px-2.5 py-1 rounded-full bg-midnight/65 border border-champagne/20 text-ivory/80">Motion Canvas</span>
                 </div>
               </div>
 
@@ -2196,23 +2274,44 @@
         let height = window.innerHeight;
         let dpr = Math.min(window.devicePixelRatio || 1, 2);
         let particles = [];
+        let shootingStars = [];
+        let mouse = { x: -9999, y: -9999 };
+        const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
         function createParticles() {
-          const count = Math.min(58, Math.max(24, Math.floor((width * height) / 28000)));
+          const count = Math.min(68, Math.max(28, Math.floor((width * height) / 24000)));
           particles = [];
           for (let i = 0; i < count; i++) {
             particles.push({
               x: Math.random() * width,
               y: Math.random() * height,
-              r: 0.55 + Math.random() * 1.15,
-              vx: (Math.random() - 0.5) * 0.14,
-              vy: -0.05 - Math.random() * 0.14,
+              r: 0.6 + Math.random() * 1.25,
+              vx: (Math.random() - 0.5) * 0.16,
+              vy: -0.05 - Math.random() * 0.15,
               phase: Math.random() * Math.PI * 2,
-              speed: 0.012 + Math.random() * 0.018,
+              speed: 0.014 + Math.random() * 0.02,
               color: Math.random() > 0.35 ? "246, 223, 155" : "186, 230, 253"
             });
           }
         }
+
+        function spawnShootingStar() {
+          if (reduced || shootingStars.length >= 2) return;
+          shootingStars.push({
+            x: Math.random() * width * 0.85,
+            y: Math.random() * height * 0.38,
+            len: 70 + Math.random() * 90,
+            vx: 5.5 + Math.random() * 3.5,
+            vy: 2.0 + Math.random() * 1.8,
+            life: 0,
+            maxLife: 46 + Math.random() * 24
+          });
+        }
+
+        window.addEventListener("pointermove", (e) => {
+          mouse.x = e.clientX;
+          mouse.y = e.clientY;
+        }, { passive: true });
 
         function resize() {
           width = window.innerWidth;
@@ -2228,26 +2327,79 @@
 
         window.addEventListener("resize", resize);
         resize();
+        if (!reduced) setInterval(spawnShootingStar, 4600);
 
         let tick = 0;
         function animate() {
           tick += 1;
           ctx.clearRect(0, 0, width, height);
 
+          // Constellation lines between nearby stars & cursor
           for (let i = 0; i < particles.length; i++) {
             const p = particles[i];
-            p.x += p.vx;
-            p.y += p.vy;
+            if (!reduced) {
+              p.x += p.vx;
+              p.y += p.vy;
+              if (p.y < -10) p.y = height + 10;
+              if (p.x < -10) p.x = width + 10;
+              if (p.x > width + 10) p.x = -10;
+            }
 
-            if (p.y < -10) p.y = height + 10;
-            if (p.x < -10) p.x = width + 10;
-            if (p.x > width + 10) p.x = -10;
+            for (let j = i + 1; j < particles.length; j++) {
+              const q = particles[j];
+              const dx = p.x - q.x;
+              const dy = p.y - q.y;
+              const distSq = dx * dx + dy * dy;
+              if (distSq < 110 * 110) {
+                const alpha = (1 - Math.sqrt(distSq) / 110) * 0.11;
+                ctx.beginPath();
+                ctx.moveTo(p.x, p.y);
+                ctx.lineTo(q.x, q.y);
+                ctx.strokeStyle = `rgba(232, 196, 104, ${alpha.toFixed(3)})`;
+                ctx.lineWidth = 0.6;
+                ctx.stroke();
+              }
+            }
 
-            const alpha = 0.18 + 0.42 * (0.5 + 0.5 * Math.sin(tick * p.speed + p.phase));
+            const mdx = p.x - mouse.x;
+            const mdy = p.y - mouse.y;
+            const mDistSq = mdx * mdx + mdy * mdy;
+            if (mDistSq < 150 * 150) {
+              const alpha = (1 - Math.sqrt(mDistSq) / 150) * 0.24;
+              ctx.beginPath();
+              ctx.moveTo(p.x, p.y);
+              ctx.lineTo(mouse.x, mouse.y);
+              ctx.strokeStyle = `rgba(125, 211, 252, ${alpha.toFixed(3)})`;
+              ctx.lineWidth = 0.7;
+              ctx.stroke();
+            }
+
+            const alpha = 0.2 + 0.45 * (0.5 + 0.5 * Math.sin(tick * p.speed + p.phase));
             ctx.beginPath();
             ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
             ctx.fillStyle = `rgba(${p.color}, ${alpha.toFixed(3)})`;
             ctx.fill();
+          }
+
+          // Sparse, dreamy shooting stars across the Starry Night sky
+          for (let i = shootingStars.length - 1; i >= 0; i--) {
+            const s = shootingStars[i];
+            s.x += s.vx;
+            s.y += s.vy;
+            s.life += 1;
+            const fade = Math.sin((s.life / s.maxLife) * Math.PI);
+            const grad = ctx.createLinearGradient(s.x, s.y, s.x - s.len, s.y - s.len * (s.vy / s.vx));
+            grad.addColorStop(0, `rgba(255, 246, 214, ${(fade * 0.78).toFixed(3)})`);
+            grad.addColorStop(0.35, `rgba(232, 196, 104, ${(fade * 0.36).toFixed(3)})`);
+            grad.addColorStop(1, "rgba(125, 211, 252, 0)");
+            ctx.beginPath();
+            ctx.moveTo(s.x, s.y);
+            ctx.lineTo(s.x - s.len, s.y - s.len * (s.vy / s.vx));
+            ctx.strokeStyle = grad;
+            ctx.lineWidth = 1.4;
+            ctx.lineCap = "round";
+            ctx.stroke();
+            if (s.life >= s.maxLife) shootingStars.splice(i, 1);
           }
 
           requestAnimationFrame(animate);
@@ -2357,6 +2509,47 @@
             card.style.setProperty("--my", `${y.toFixed(1)}%`);
           });
         });
+
+        // Subtle 3D tilt micro-motion on Featured Project cards
+        const prefersReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (!prefersReduced) {
+          document.querySelectorAll(".tilt-card").forEach((card) => {
+            card.addEventListener("pointermove", (e) => {
+              const rect = card.getBoundingClientRect();
+              const px = (e.clientX - rect.left) / rect.width - 0.5;
+              const py = (e.clientY - rect.top) / rect.height - 0.5;
+              card.style.transform = `perspective(900px) rotateY(${(px * 4.5).toFixed(2)}deg) rotateX(${(-py * 4.5).toFixed(2)}deg) translateY(-4px)`;
+            });
+            card.addEventListener("pointerleave", () => {
+              card.style.transform = "";
+            });
+          });
+
+          // Smooth Starry Night scroll parallax
+          const backdrop = document.querySelector(".starry-night-backdrop");
+          if (backdrop) {
+            window.addEventListener("scroll", () => {
+              const shift = Math.min(48, window.scrollY * 0.035);
+              backdrop.style.transform = `scale(1.06) translate3d(0, ${-shift.toFixed(1)}px, 0)`;
+            }, { passive: true });
+          }
+
+          // Animated counters for quick-scan hero stats
+          document.querySelectorAll("[data-count-target]").forEach((el) => {
+            const target = parseInt(el.dataset.countTarget, 10);
+            const suffix = el.dataset.countSuffix || "";
+            if (isNaN(target)) return;
+            let frame = 0;
+            const total = 24;
+            const step = () => {
+              frame += 1;
+              const val = Math.round((frame / total) * target);
+              el.textContent = `${val}${suffix}`;
+              if (frame < total) requestAnimationFrame(step);
+            };
+            setTimeout(() => requestAnimationFrame(step), 950);
+          });
+        }
       } catch (err) {
         console.error("Interaction error:", err);
       }
